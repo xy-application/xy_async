@@ -1,0 +1,330 @@
+{
+  "plugin_id": "xy_async",
+  "name": "多任务并发与定时器 (Async & Timer)",
+  "version": "0.51.0",
+  "group": "Async",
+  "group_icon": "⏳",
+  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
+  "actions": [
+    {
+      "tag": "WorkEvent",
+      "display_name": "事件信号通知 (WorkEvent)",
+      "icon": "🔔",
+      "platforms": "All",
+      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行",
+      "keywords": [
+        "async",
+        "event",
+        "signal",
+        "事件",
+        "信号",
+        "跨线程通知"
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "display_name": "事件名称",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "MyEvent",
+          "presets": [
+            "MyEvent"
+          ],
+          "description": "全局唯一的事件标识符"
+        },
+        {
+          "name": "payload",
+          "display_name": "事件载荷数据",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "随事件广播的数据"
+        },
+        {
+          "name": "latching",
+          "display_name": "锁存模式",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "false",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "是否在触发后持续保留信号状态"
+        }
+      ],
+      "output_type": "bool"
+    },
+    {
+      "tag": "WorkMutex",
+      "display_name": "互斥锁保护 (WorkMutex)",
+      "icon": "🛡️",
+      "platforms": "All",
+      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突",
+      "keywords": [
+        "async",
+        "mutex",
+        "lock",
+        "unlock",
+        "互斥锁",
+        "并发同步"
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "display_name": "锁标识名称",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "global_lock",
+          "presets": [
+            "global_lock"
+          ],
+          "description": "互斥锁的唯一标识符"
+        },
+        {
+          "name": "action",
+          "display_name": "锁操作",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "lock",
+          "presets": [
+            "lock",
+            "unlock",
+            "try_lock"
+          ],
+          "description": "加锁、解锁或尝试加锁"
+        },
+        {
+          "name": "timeout",
+          "display_name": "获取超时 (毫秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "5000",
+          "presets": [
+            "1000",
+            "3000",
+            "5000"
+          ],
+          "description": "等待获得锁的最大时长"
+        }
+      ],
+      "output_type": "bool"
+    },
+    {
+      "tag": "WorkTask",
+      "display_name": "异步任务派发 (WorkTask)",
+      "icon": "⚡",
+      "platforms": "All",
+      "description": "将指定任务放到后台独立运行，不卡顿主流程",
+      "keywords": [
+        "async",
+        "task",
+        "spawn",
+        "background",
+        "后台任务",
+        "异步派发"
+      ],
+      "fields": [
+        {
+          "name": "mode",
+          "display_name": "派发模式",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "detach",
+          "presets": [
+            "detach",
+            "join",
+            "pool"
+          ],
+          "description": "任务派发与协同方式"
+        },
+        {
+          "name": "schedule",
+          "display_name": "调度策略",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "immediate",
+          "presets": [
+            "immediate",
+            "lazy"
+          ],
+          "description": "任务启动调度时机"
+        },
+        {
+          "name": "wait_until",
+          "display_name": "完成等待条件",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "等待指定的完成信号"
+        }
+      ],
+      "output_type": "string"
+    },
+    {
+      "tag": "WorkTimer",
+      "display_name": "定时器与周期循环 (WorkTimer)",
+      "icon": "⏱️",
+      "platforms": "All",
+      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作",
+      "keywords": [
+        "async",
+        "timer",
+        "interval",
+        "repeat",
+        "定时器",
+        "周期任务"
+      ],
+      "fields": [
+        {
+          "name": "duration",
+          "display_name": "定时间隔 (毫秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "1000",
+          "presets": [
+            "500",
+            "1000",
+            "5000"
+          ],
+          "description": "定时间隔时长"
+        },
+        {
+          "name": "immediate",
+          "display_name": "立即执行首次",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "false",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "启动时是否立刻执行一次"
+        },
+        {
+          "name": "repeat_count",
+          "display_name": "循环次数",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "5",
+            "10"
+          ],
+          "description": "0 表示无限循环"
+        },
+        {
+          "name": "stop_condition",
+          "display_name": "终止条件表达式",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "计算为 true 时停止定时器"
+        },
+        {
+          "name": "iteration_var",
+          "display_name": "计数器存储变量",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "i",
+          "presets": [
+            "i",
+            "idx"
+          ],
+          "description": "当前循环序号写入的变量名"
+        }
+      ],
+      "output_type": "bool"
+    },
+    {
+      "tag": "WorkWait",
+      "display_name": "等待任务完成 (WorkWait)",
+      "icon": "⏳",
+      "platforms": "All",
+      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果",
+      "keywords": [
+        "async",
+        "wait",
+        "join",
+        "await",
+        "等待任务",
+        "任务同步"
+      ],
+      "fields": [
+        {
+          "name": "mode",
+          "display_name": "等待模式",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "all",
+          "presets": [
+            "all",
+            "any",
+            "first"
+          ],
+          "description": "等待单个或多个任务集"
+        },
+        {
+          "name": "target",
+          "display_name": "等待目标标识",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "目标任务 ID 或句柄名称"
+        },
+        {
+          "name": "timeout",
+          "display_name": "最大等待超时 (毫秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "10000",
+          "presets": [
+            "5000",
+            "10000",
+            "30000"
+          ],
+          "description": "超时时间"
+        },
+        {
+          "name": "timeout_policy",
+          "display_name": "超时策略",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "error",
+          "presets": [
+            "error",
+            "ignore",
+            "fallback"
+          ],
+          "description": "超时后的处理机制"
+        },
+        {
+          "name": "fallback_value",
+          "display_name": "超时回退默认值",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "超时回退值"
+        },
+        {
+          "name": "output_var",
+          "display_name": "结果存储变量",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "result",
+          "presets": [
+            "result"
+          ],
+          "description": "等待获得的结果变量"
+        }
+      ],
+      "output_type": "string"
+    }
+  ]
+}

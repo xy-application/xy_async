@@ -1,0 +1,27 @@
+{
+  "name": "多任务并发与定时器 (Async & Timer)",
+  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
+  "group": "异步并发",
+  "actions": {
+    "WorkEvent": {
+      "display_name": "事件信号通知 (WorkEvent)",
+      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+    },
+    "WorkMutex": {
+      "display_name": "互斥锁保护 (WorkMutex)",
+      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+    },
+    "WorkTask": {
+      "display_name": "异步任务派发 (WorkTask)",
+      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+    },
+    "WorkTimer": {
+      "display_name": "定时器与周期循环 (WorkTimer)",
+      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+    },
+    "WorkWait": {
+      "display_name": "等待任务完成 (WorkWait)",
+      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+    }
+  }
+}
