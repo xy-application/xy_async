@@ -1,27 +1,43 @@
 {
-  "name": "多任务并发与定时器 (Async & Timer)",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
-  "group": "非同步並行",
+  "name": "多任務並發與定時器 (Async & Timer)",
+  "description": "提供流程排程調度、定時週期循環、智能等待協同、跨流程事件與共享資源並發互斥等高級異步協同功能",
+  "group": "異步並發",
   "actions": {
     "WorkEvent": {
-      "display_name": "事件同步 (WorkEvent)",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+      "display_name": "發送信號 (WorkEvent)",
+      "description": "跨流程發送通知信號與攜帶數據，喚醒等待該信號的流程步驟"
     },
     "WorkMutex": {
-      "display_name": "互斥鎖 (WorkMutex)",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+      "display_name": "互斥鎖保護 (WorkMutex)",
+      "description": "對重要共享資源操作進行排隊加鎖，防止多流程並發訪問衝突"
     },
     "WorkTask": {
-      "display_name": "非同步任務 (WorkTask)",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+      "display_name": "流程排程與預約 (WorkTask)",
+      "description": "按未來的絕對時間或相對延時，自動排程預約觸發啟動指定流程"
     },
     "WorkTimer": {
-      "display_name": "定時器 (WorkTimer)",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+      "display_name": "定時器與週期循環 (WorkTimer)",
+      "description": "啟動高精度週期定時器，按設定的時間間隔重複執行步驟"
     },
     "WorkWait": {
-      "display_name": "非同步等待 (WorkWait)",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+      "display_name": "智能等待 (WorkWait)",
+      "description": "休眠延遲，或等待事件信號、流程步驟完成及表達式條件成立"
+    },
+    "WorkCancel": {
+      "display_name": "流程與任務取消 (WorkCancel)",
+      "description": "中途取消或終止指定的流程或後台定時器"
+    },
+    "WorkSemaphore": {
+      "display_name": "並發限流控制 (WorkSemaphore)",
+      "description": "通過計數信號量控制並發數量（如限制最多允許 N 個流程同時操作）"
+    },
+    "WorkQueue": {
+      "display_name": "消息管道與隊列 (WorkQueue)",
+      "description": "跨流程的先進先出 (FIFO) 消息隊列，用於生產者-消費者協同與數據傳遞"
+    },
+    "WorkJoinAll": {
+      "display_name": "多任務匯聚等待 (WorkJoinAll)",
+      "description": "阻塞等待多個子流程或多個信號標記全部或任意一個完成"
     }
   }
 }

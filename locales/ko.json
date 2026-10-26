@@ -1,27 +1,43 @@
 {
-  "name": "多任务并发与定时器 (Async & Timer)",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
-  "group": "비동기 처리",
+  "name": "비동기 동시성 및 타이머 수트",
+  "description": "프로세스 일정 예약, 주기 타이머, 스마트 대기, 교차 이벤트 및 잠금 제어를 제공합니다.",
+  "group": "Async",
   "actions": {
     "WorkEvent": {
-      "display_name": "이벤트 동기화 (WorkEvent)",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+      "display_name": "신호 전송 (WorkEvent)",
+      "description": "프로세스 간 신호 및 데이터를 브로드캐스트하여 대기 단계를 깨웁니다."
     },
     "WorkMutex": {
-      "display_name": "뮤텍스 락 (WorkMutex)",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+      "display_name": "뮤텍스 잠금 (WorkMutex)",
+      "description": "공유 리소스에 대한 배타적 임계 영역 잠금."
     },
     "WorkTask": {
-      "display_name": "비동기 작업 (WorkTask)",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+      "display_name": "작업 예약 (WorkTask)",
+      "description": "절대 시간 또는 상대 지연 시간에 프로세스 실행을 예약합니다."
     },
     "WorkTimer": {
-      "display_name": "타이머 (WorkTimer)",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+      "display_name": "주기적 타이머 (WorkTimer)",
+      "description": "고정밀 간격 타이머 반복 실행."
     },
     "WorkWait": {
-      "display_name": "비동기 대기 (WorkWait)",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+      "display_name": "스마트 대기 (WorkWait)",
+      "description": "신호, 작업 완료 또는 조건 표현식 대기."
+    },
+    "WorkCancel": {
+      "display_name": "작업 취소 (WorkCancel)",
+      "description": "지정된 프로세스 또는 타이머를 취소합니다."
+    },
+    "WorkSemaphore": {
+      "display_name": "세마포어 제한 (WorkSemaphore)",
+      "description": "공유 리소스의 동시 실행 허용 수를 제한합니다."
+    },
+    "WorkQueue": {
+      "display_name": "메시지 큐 (WorkQueue)",
+      "description": "프로세스 간 데이터 전달을 위한 FIFO 메시지 큐."
+    },
+    "WorkJoinAll": {
+      "display_name": "다중 대기 병합 (WorkJoinAll)",
+      "description": "여러 프로세스 또는 신호의 완료를 대기합니다."
     }
   }
 }

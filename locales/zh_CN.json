@@ -1,27 +1,43 @@
 {
   "name": "多任务并发与定时器 (Async & Timer)",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
+  "description": "提供流程排程调度、定时周期循环、智能等待协同、跨流程事件与共享资源并发互斥等高级异步协同功能",
   "group": "异步并发",
   "actions": {
     "WorkEvent": {
-      "display_name": "事件信号通知 (WorkEvent)",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+      "display_name": "发送信号 (WorkEvent)",
+      "description": "跨流程发送通知信号与携带数据，唤醒等待该信号的流程步骤"
     },
     "WorkMutex": {
       "display_name": "互斥锁保护 (WorkMutex)",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+      "description": "对重要共享资源操作进行排队加锁，防止多流程并发访问冲突"
     },
     "WorkTask": {
-      "display_name": "异步任务派发 (WorkTask)",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+      "display_name": "流程排程与预约 (WorkTask)",
+      "description": "按未来的绝对时间或相对延时，自动排程预约触发启动指定流程"
     },
     "WorkTimer": {
       "display_name": "定时器与周期循环 (WorkTimer)",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+      "description": "启动高精度周期定时器，按设定的时间间隔重复执行步骤"
     },
     "WorkWait": {
-      "display_name": "等待任务完成 (WorkWait)",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+      "display_name": "智能等待 (WorkWait)",
+      "description": "休眠延迟，或等待事件信号、流程步骤完成及表达式条件成立"
+    },
+    "WorkCancel": {
+      "display_name": "流程与任务取消 (WorkCancel)",
+      "description": "中途取消或终止指定的流程或后台定时器"
+    },
+    "WorkSemaphore": {
+      "display_name": "并发限流控制 (WorkSemaphore)",
+      "description": "通过计数信号量控制并发数量（如限制最多允许 N 个流程同时操作）"
+    },
+    "WorkQueue": {
+      "display_name": "消息管道与队列 (WorkQueue)",
+      "description": "跨流程的先进先出 (FIFO) 消息队列，用于生产者-消费者协同与数据传递"
+    },
+    "WorkJoinAll": {
+      "display_name": "多任务汇聚等待 (WorkJoinAll)",
+      "description": "阻塞等待多个子流程或多个信号标记全部或任意一个完成"
     }
   }
 }

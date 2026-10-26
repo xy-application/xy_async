@@ -1,57 +1,61 @@
 {
   "plugin_id": "xy_async",
   "name": "多任务并发与定时器 (Async & Timer)",
-  "version": "0.51.0",
+  "version": "0.53.0",
   "group": "Async",
   "group_icon": "⏳",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
+  "description": "提供流程排程调度、定时周期循环、智能等待协同、跨流程事件与共享资源并发互斥等高级异步协同功能",
   "actions": [
     {
       "tag": "WorkEvent",
-      "display_name": "事件信号通知 (WorkEvent)",
+      "display_name": "发送信号 (WorkEvent)",
       "icon": "🔔",
       "platforms": "All",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行",
+      "description": "跨流程发送通知信号与携带数据，唤醒等待该信号的流程步骤",
       "keywords": [
         "async",
         "event",
         "signal",
         "事件",
         "信号",
-        "跨线程通知"
+        "广播通知"
       ],
       "fields": [
         {
           "name": "name",
-          "display_name": "事件名称",
-          "intrinsic_type": "string",
+          "display_name": "信号名称",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "事件通知",
           "default_type": "string",
           "default_value": "MyEvent",
           "presets": [
             "MyEvent"
           ],
-          "description": "全局唯一的事件标识符"
+          "description": "全局唯一的信号标识符"
         },
         {
           "name": "payload",
-          "display_name": "事件载荷数据",
-          "intrinsic_type": "string",
+          "display_name": "携带载荷数据",
+          "intrinsic_type": "String",
+          "group": "事件通知",
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "随事件广播的数据"
+          "description": "随信号广播的字符串或 JSON 数据"
         },
         {
           "name": "latching",
-          "display_name": "锁存模式",
-          "intrinsic_type": "string",
+          "display_name": "保持信号状态 (Latching)",
+          "intrinsic_type": "Enum",
+          "group": "保持状态",
           "default_type": "string",
-          "default_value": "false",
+          "default_value": "true",
           "presets": [
             "true",
             "false"
           ],
-          "description": "是否在触发后持续保留信号状态"
+          "description": "触发后是否持续保留信号状态，使后续监听者立刻生效"
         }
       ],
       "output_type": "bool"
@@ -61,104 +65,122 @@
       "display_name": "互斥锁保护 (WorkMutex)",
       "icon": "🛡️",
       "platforms": "All",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突",
+      "description": "对重要共享资源（文件、数据库、界面）操作进行排队加锁，防止多流程并发访问冲突",
       "keywords": [
         "async",
         "mutex",
         "lock",
         "unlock",
         "互斥锁",
-        "并发同步"
+        "临界区"
       ],
       "fields": [
         {
           "name": "name",
           "display_name": "锁标识名称",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "互斥锁",
           "default_type": "string",
           "default_value": "global_lock",
           "presets": [
-            "global_lock"
+            "global_lock",
+            "excel_lock",
+            "db_lock"
           ],
           "description": "互斥锁的唯一标识符"
         },
         {
           "name": "action",
-          "display_name": "锁操作",
-          "intrinsic_type": "string",
+          "display_name": "锁操作类型",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "互斥锁",
           "default_type": "string",
-          "default_value": "lock",
+          "default_value": "acquire",
           "presets": [
-            "lock",
-            "unlock",
+            "acquire",
+            "release",
             "try_lock"
           ],
-          "description": "加锁、解锁或尝试加锁"
+          "description": "获取锁 (acquire/lock)、释放锁 (release/unlock) 或非阻塞尝试获取 (try_lock)"
         },
         {
           "name": "timeout",
           "display_name": "获取超时 (毫秒)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "group": "高级超时",
+          "is_advanced": true,
           "default_type": "number",
           "default_value": "5000",
           "presets": [
+            "0",
             "1000",
-            "3000",
-            "5000"
+            "5000",
+            "10000"
           ],
-          "description": "等待获得锁的最大时长"
+          "description": "等待获得锁的最大时长（0 表示无限等待）"
         }
       ],
       "output_type": "bool"
     },
     {
       "tag": "WorkTask",
-      "display_name": "异步任务派发 (WorkTask)",
+      "display_name": "流程排程与预约 (WorkTask)",
       "icon": "⚡",
       "platforms": "All",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程",
+      "description": "按未来的绝对时间或相对延时，自动排程预约触发启动指定流程",
       "keywords": [
         "async",
         "task",
-        "spawn",
-        "background",
-        "后台任务",
-        "异步派发"
+        "schedule",
+        "cron",
+        "排程",
+        "预约执行"
       ],
       "fields": [
         {
           "name": "mode",
-          "display_name": "派发模式",
-          "intrinsic_type": "string",
+          "display_name": "调度模式",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "排程预约",
           "default_type": "string",
-          "default_value": "detach",
+          "default_value": "datetime",
           "presets": [
-            "detach",
-            "join",
-            "pool"
+            "datetime",
+            "delay",
+            "trigger_tab"
           ],
-          "description": "任务派发与协同方式"
+          "description": "绝对日期时间预约 (datetime)、相对延迟触发 (delay) 或即时触发流程 (trigger_tab)"
         },
         {
           "name": "schedule",
-          "display_name": "调度策略",
-          "intrinsic_type": "string",
+          "display_name": "预约时间或延迟秒数",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "排程预约",
           "default_type": "string",
-          "default_value": "immediate",
+          "default_value": "2026-01-01 08:00:00",
           "presets": [
-            "immediate",
-            "lazy"
+            "2026-01-01 08:00:00",
+            "60",
+            "300"
           ],
-          "description": "任务启动调度时机"
+          "description": "时间格式或相对延迟秒数"
         },
         {
           "name": "wait_until",
-          "display_name": "完成等待条件",
-          "intrinsic_type": "string",
+          "display_name": "阻塞等待触发到达",
+          "intrinsic_type": "Enum",
+          "group": "等待策略",
           "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "等待指定的完成信号"
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "是否阻塞等待预约触发时刻到达"
         }
       ],
       "output_type": "string"
@@ -168,72 +190,80 @@
       "display_name": "定时器与周期循环 (WorkTimer)",
       "icon": "⏱️",
       "platforms": "All",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作",
+      "description": "启动高精度周期定时器，按设定的时间间隔重复执行步骤",
       "keywords": [
         "async",
         "timer",
         "interval",
         "repeat",
         "定时器",
-        "周期任务"
+        "周期循环"
       ],
       "fields": [
         {
           "name": "duration",
           "display_name": "定时间隔 (毫秒)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "周期设置",
           "default_type": "number",
           "default_value": "1000",
           "presets": [
             "500",
             "1000",
-            "5000"
+            "5000",
+            "10000"
           ],
-          "description": "定时间隔时长"
+          "description": "循环执行的时间间隔"
         },
         {
           "name": "immediate",
           "display_name": "立即执行首次",
-          "intrinsic_type": "string",
+          "intrinsic_type": "Enum",
+          "group": "周期设置",
           "default_type": "string",
           "default_value": "false",
           "presets": [
             "true",
             "false"
           ],
-          "description": "启动时是否立刻执行一次"
+          "description": "启动时是否立刻执行一次，无需等待首个周期"
         },
         {
           "name": "repeat_count",
           "display_name": "循环次数",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "group": "循环控制",
           "default_type": "number",
-          "default_value": "0",
+          "default_value": "-1",
           "presets": [
-            "0",
+            "-1",
             "5",
             "10"
           ],
-          "description": "0 表示无限循环"
+          "description": "-1 表示无限循环"
         },
         {
           "name": "stop_condition",
           "display_name": "终止条件表达式",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "循环控制",
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "计算为 true 时停止定时器"
+          "description": "计算为 true 时自动中断定时器"
         },
         {
           "name": "iteration_var",
           "display_name": "计数器存储变量",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "高级变量",
+          "is_advanced": true,
           "default_type": "string",
-          "default_value": "i",
+          "default_value": "timer_index",
           "presets": [
-            "i",
-            "idx"
+            "timer_index",
+            "i"
           ],
           "description": "当前循环序号写入的变量名"
         }
@@ -242,86 +272,405 @@
     },
     {
       "tag": "WorkWait",
-      "display_name": "等待任务完成 (WorkWait)",
+      "display_name": "智能等待 (WorkWait)",
       "icon": "⏳",
       "platforms": "All",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果",
+      "description": "休眠延迟，或等待事件信号、流程步骤完成及表达式条件成立",
       "keywords": [
         "async",
         "wait",
-        "join",
-        "await",
-        "等待任务",
-        "任务同步"
+        "sleep",
+        "signal",
+        "等待",
+        "休眠"
       ],
       "fields": [
         {
           "name": "mode",
           "display_name": "等待模式",
-          "intrinsic_type": "string",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "等待策略",
           "default_type": "string",
-          "default_value": "all",
+          "default_value": "delay",
           "presets": [
-            "all",
-            "any",
-            "first"
+            "delay",
+            "signal",
+            "action",
+            "condition"
           ],
-          "description": "等待单个或多个任务集"
+          "description": "延迟休眠 (delay)、等待跨流程信号 (signal)、等待步骤完成 (action) 或等待条件成立 (condition)"
         },
         {
           "name": "target",
           "display_name": "等待目标标识",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "等待策略",
           "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "目标任务 ID 或句柄名称"
+          "default_value": "1000",
+          "presets": [
+            "1000",
+            "MyEvent",
+            "Step_1"
+          ],
+          "description": "延迟毫秒数、信号名称、步骤名称或表达式"
         },
         {
           "name": "timeout",
           "display_name": "最大等待超时 (毫秒)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "group": "超时策略",
           "default_type": "number",
-          "default_value": "10000",
+          "default_value": "0",
           "presets": [
+            "0",
             "5000",
             "10000",
             "30000"
           ],
-          "description": "超时时间"
+          "description": "超时时间（0 表示无超时）"
         },
         {
           "name": "timeout_policy",
-          "display_name": "超时策略",
-          "intrinsic_type": "string",
+          "display_name": "超时处理策略",
+          "intrinsic_type": "Enum",
+          "group": "超时策略",
           "default_type": "string",
-          "default_value": "error",
+          "default_value": "continue",
           "presets": [
+            "continue",
             "error",
-            "ignore",
             "fallback"
           ],
-          "description": "超时后的处理机制"
+          "description": "超时后的动作：继续向下执行 (continue)、抛出异常 (error) 或使用回退默认值 (fallback)"
         },
         {
           "name": "fallback_value",
           "display_name": "超时回退默认值",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
+          "group": "超时策略",
+          "visible_if": {
+            "field": "timeout_policy",
+            "one_of": ["fallback"]
+          },
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "超时回退值"
+          "description": "策略为 fallback 时赋予的结果默认值"
         },
         {
           "name": "output_var",
-          "display_name": "结果存储变量",
-          "intrinsic_type": "string",
+          "display_name": "接收结果变量名",
+          "intrinsic_type": "String",
+          "group": "结果处理",
           "default_type": "string",
           "default_value": "result",
           "presets": [
             "result"
           ],
-          "description": "等待获得的结果变量"
+          "description": "接收到的信号载荷或等待结果写入的变量名"
+        }
+      ],
+      "output_type": "string"
+    },
+    {
+      "tag": "WorkCancel",
+      "display_name": "流程与任务取消 (WorkCancel)",
+      "icon": "🛑",
+      "platforms": "All",
+      "description": "中途取消或终止指定的流程或后台定时器",
+      "keywords": [
+        "async",
+        "cancel",
+        "stop",
+        "abort",
+        "取消流程",
+        "终止任务"
+      ],
+      "fields": [
+        {
+          "name": "target_type",
+          "display_name": "取消目标类型",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "取消目标",
+          "default_type": "string",
+          "default_value": "tab",
+          "presets": [
+            "tab",
+            "timer"
+          ],
+          "description": "取消指定流程 (tab) 或取消定时器 (timer)"
+        },
+        {
+          "name": "target_id",
+          "display_name": "目标流程或定时器标识",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "取消目标",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "目标流程名称/ID 或定时器 ID"
+        },
+        {
+          "name": "force",
+          "display_name": "强制终止",
+          "intrinsic_type": "Enum",
+          "group": "取消目标",
+          "default_type": "string",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "是否进行强制中断"
+        }
+      ],
+      "output_type": "bool"
+    },
+    {
+      "tag": "WorkSemaphore",
+      "display_name": "并发限流控制 (WorkSemaphore)",
+      "icon": "🚦",
+      "platforms": "All",
+      "description": "通过计数信号量控制并发数量（如限制最多允许 N 个流程同时操作浏览器或接口）",
+      "keywords": [
+        "async",
+        "semaphore",
+        "permit",
+        "limit",
+        "并发限流",
+        "信号量"
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "display_name": "信号量名称",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "限流设置",
+          "default_type": "string",
+          "default_value": "browser_pool",
+          "presets": [
+            "browser_pool",
+            "api_limiter"
+          ],
+          "description": "信号量的唯一标识符"
+        },
+        {
+          "name": "action",
+          "display_name": "操作类型",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "限流设置",
+          "default_type": "string",
+          "default_value": "acquire",
+          "presets": [
+            "acquire",
+            "release",
+            "init"
+          ],
+          "description": "获取许可 (acquire)、归还许可 (release) 或初始化许可上限 (init)"
+        },
+        {
+          "name": "permits",
+          "display_name": "许可数量",
+          "intrinsic_type": "Integer",
+          "group": "许可控制",
+          "default_type": "number",
+          "default_value": "1",
+          "presets": [
+            "1",
+            "2",
+            "3",
+            "5"
+          ],
+          "description": "请求、归还或初始化的许可数量"
+        },
+        {
+          "name": "timeout",
+          "display_name": "获取超时 (毫秒)",
+          "intrinsic_type": "Integer",
+          "group": "高级超时",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "5000",
+          "presets": [
+            "0",
+            "5000",
+            "10000"
+          ],
+          "description": "等待许可的最大时长（0 表示无限等待）"
+        }
+      ],
+      "output_type": "bool"
+    },
+    {
+      "tag": "WorkQueue",
+      "display_name": "消息管道与队列 (WorkQueue)",
+      "icon": "📦",
+      "platforms": "All",
+      "description": "跨流程的先进先出 (FIFO) 消息队列，用于生产者-消费者协同与数据传递",
+      "keywords": [
+        "async",
+        "queue",
+        "channel",
+        "pipe",
+        "消息队列",
+        "管道"
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "display_name": "队列名称",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "队列定义",
+          "default_type": "string",
+          "default_value": "job_queue",
+          "presets": [
+            "job_queue",
+            "task_pipeline"
+          ],
+          "description": "队列的全局唯一标识符"
+        },
+        {
+          "name": "action",
+          "display_name": "队列操作",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "队列定义",
+          "default_type": "string",
+          "default_value": "push",
+          "presets": [
+            "push",
+            "pop",
+            "clear",
+            "length"
+          ],
+          "description": "入队 (push)、出队阻塞获取 (pop)、清空 (clear) 或查询长度 (length)"
+        },
+        {
+          "name": "item",
+          "display_name": "入队数据载荷",
+          "intrinsic_type": "String",
+          "group": "数据与超时",
+          "visible_if": {
+            "field": "action",
+            "one_of": ["push"]
+          },
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "入队的数据载荷（用于 push 操作）"
+        },
+        {
+          "name": "timeout",
+          "display_name": "出队等待超时 (毫秒)",
+          "intrinsic_type": "Integer",
+          "group": "数据与超时",
+          "visible_if": {
+            "field": "action",
+            "one_of": ["pop"]
+          },
+          "default_type": "number",
+          "default_value": "5000",
+          "presets": [
+            "0",
+            "1000",
+            "5000"
+          ],
+          "description": "出队为空时阻塞等待的最长时间"
+        },
+        {
+          "name": "output_var",
+          "display_name": "出队接收变量名",
+          "intrinsic_type": "String",
+          "group": "数据与超时",
+          "visible_if": {
+            "field": "action",
+            "one_of": ["pop", "length"]
+          },
+          "default_type": "string",
+          "default_value": "queue_item",
+          "presets": [
+            "queue_item"
+          ],
+          "description": "出队获取的数据保存到的变量名"
+        }
+      ],
+      "output_type": "string"
+    },
+    {
+      "tag": "WorkJoinAll",
+      "display_name": "多任务汇聚等待 (WorkJoinAll)",
+      "icon": "🔀",
+      "platforms": "All",
+      "description": "阻塞等待多个子流程或多个信号标记全部或任意一个完成",
+      "keywords": [
+        "async",
+        "join",
+        "barrier",
+        "wait_all",
+        "汇聚等待",
+        "栅栏"
+      ],
+      "fields": [
+        {
+          "name": "mode",
+          "display_name": "汇聚模式",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "汇聚设置",
+          "default_type": "string",
+          "default_value": "wait_all",
+          "presets": [
+            "wait_all",
+            "wait_any"
+          ],
+          "description": "等待所有目标完成 (wait_all) 或任意一个完成 (wait_any)"
+        },
+        {
+          "name": "targets",
+          "display_name": "等待目标列表",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "汇聚设置",
+          "default_type": "string",
+          "default_value": "Process 1, Process 2",
+          "presets": [
+            "Process 1, Process 2"
+          ],
+          "description": "逗号分隔的流程名称列表或信号名称列表"
+        },
+        {
+          "name": "timeout",
+          "display_name": "最大等待超时 (毫秒)",
+          "intrinsic_type": "Integer",
+          "group": "超时与变量",
+          "default_type": "number",
+          "default_value": "10000",
+          "presets": [
+            "0",
+            "5000",
+            "10000",
+            "30000"
+          ],
+          "description": "超时时长（0 表示无超时）"
+        },
+        {
+          "name": "output_var",
+          "display_name": "结果汇总保存变量",
+          "intrinsic_type": "String",
+          "group": "超时与变量",
+          "default_type": "string",
+          "default_value": "join_result",
+          "presets": [
+            "join_result"
+          ],
+          "description": "保存汇聚完成结果的变量名"
         }
       ],
       "output_type": "string"

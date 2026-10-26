@@ -1,27 +1,43 @@
 {
-  "name": "多任务并发与定时器 (Async & Timer)",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
-  "group": "Asynchrone Steuerung",
+  "name": "Async Concurrency & Timer Suite",
+  "description": "Bietet Prozessplanung, periodische Timer, intelligentes Warten, ereignisübergreifende Ereignisse und Sperrsteuerungen.",
+  "group": "Async",
   "actions": {
     "WorkEvent": {
-      "display_name": "Ereignissynchronisation (WorkEvent)",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+      "display_name": "Signal senden (WorkEvent)",
+      "description": "Sendet ein Signal und Daten über Prozesse hinweg, um wartende Schritte zu aktivieren."
     },
     "WorkMutex": {
       "display_name": "Mutex-Sperre (WorkMutex)",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+      "description": "Exklusive Mutex-Sperre für gemeinsam genutzte Ressourcen."
     },
     "WorkTask": {
-      "display_name": "Hintergrundaufgabe (WorkTask)",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+      "display_name": "Aufgabenplanung (WorkTask)",
+      "description": "Plant die Prozessausführung zu einem bestimmten Zeitpunkt oder mit Verzögerung."
     },
     "WorkTimer": {
-      "display_name": "Timer (WorkTimer)",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+      "display_name": "Periodischer Timer (WorkTimer)",
+      "description": "Startet einen hochpräzisen Intervall-Timer für wiederholte Ausführungen."
     },
     "WorkWait": {
-      "display_name": "Asynchron warten (WorkWait)",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+      "display_name": "Intelligentes Warten (WorkWait)",
+      "description": "Wartet auf Signale, Aktionsabschlüsse oder Ausdrücke mit Timeout-Optionen."
+    },
+    "WorkCancel": {
+      "display_name": "Prozess abbrechen (WorkCancel)",
+      "description": "Bricht einen angegebenen Zielprozess oder Timer ab."
+    },
+    "WorkSemaphore": {
+      "display_name": "Semaphor-Begrenzer (WorkSemaphore)",
+      "description": "Begrenzt die Nebenläufigkeit für gemeinsam genutzte Ressourcen."
+    },
+    "WorkQueue": {
+      "display_name": "Nachrichtenwarteschlange (WorkQueue)",
+      "description": "Prozessübergreifende FIFO-Warteschlange für Daten-Pipelines."
+    },
+    "WorkJoinAll": {
+      "display_name": "Aufgaben zusammenführen (WorkJoinAll)",
+      "description": "Wartet auf den Abschluss mehrerer Zielprozesse oder Signale."
     }
   }
 }

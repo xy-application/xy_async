@@ -1,27 +1,43 @@
 {
-  "name": "多任务并发与定时器 (Async & Timer)",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
-  "group": "非同期処理",
+  "name": "非同期並行 & タイマー スイート",
+  "description": "プロセススケジューリング、周期タイマー、スマート待机、イベント通知、排他制御機能を提供します。",
+  "group": "Async",
   "actions": {
     "WorkEvent": {
-      "display_name": "イベント同期 (WorkEvent)",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+      "display_name": "信号送信 (WorkEvent)",
+      "description": "プロセス間でシグナルとデータを送信し、待機中のステップを起動します。"
     },
     "WorkMutex": {
-      "display_name": "ミューテックス (WorkMutex)",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+      "display_name": "ミューテックス排他 (WorkMutex)",
+      "description": "共有リソースへの排他アクセス制御。"
     },
     "WorkTask": {
-      "display_name": "非同期タスク (WorkTask)",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+      "display_name": "タスク予約 (WorkTask)",
+      "description": "指定時刻または遅延秒数でプロセス実行をスケジューリングします。"
     },
     "WorkTimer": {
-      "display_name": "タイマー (WorkTimer)",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+      "display_name": "周期タイマー (WorkTimer)",
+      "description": "高精度なインターバルタイマーを実行します。"
     },
     "WorkWait": {
-      "display_name": "非同期待機 (WorkWait)",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+      "display_name": "スマート待機 (WorkWait)",
+      "description": "シグナル、アクション完了、または条件成立を待機します。"
+    },
+    "WorkCancel": {
+      "display_name": "キャンセル (WorkCancel)",
+      "description": "指定されたプロセスまたはタイマーを途中でキャンセルします。"
+    },
+    "WorkSemaphore": {
+      "display_name": "セマフォ制限 (WorkSemaphore)",
+      "description": "共有リソースの最大並行実行数を制限します。"
+    },
+    "WorkQueue": {
+      "display_name": "メッセージキュー (WorkQueue)",
+      "description": "プロセス間のFIFOメッセージキューデータ伝送。"
+    },
+    "WorkJoinAll": {
+      "display_name": "合流待機 (WorkJoinAll)",
+      "description": "複数のターゲットプロセスまたはシグナルの完了を待機します。"
     }
   }
 }

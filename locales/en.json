@@ -1,27 +1,43 @@
 {
-  "name": "多任务并发与定时器 (Async & Timer)",
-  "description": "提供任务后台并行运行、定时循环执行、等待任务完成以及任务间发信号和加锁排队功能",
+  "name": "Async Concurrency & Timer Suite",
+  "description": "Provides process scheduling, periodic timers, smart waits, cross-process events, and concurrency mutex & semaphore controls.",
   "group": "Async",
   "actions": {
     "WorkEvent": {
-      "display_name": "Event Sync (WorkEvent)",
-      "description": "跨任务发送通知信号，或等待指定信号触发后再继续执行"
+      "display_name": "Emit Signal (WorkEvent)",
+      "description": "Broadcast signal and payload across processes to wake up waiting steps."
     },
     "WorkMutex": {
       "display_name": "Mutex Lock (WorkMutex)",
-      "description": "对重要操作进行排队加锁，防止多个任务同时访问造成冲突"
+      "description": "Exclusive critical section locking for shared resources."
     },
     "WorkTask": {
-      "display_name": "Worker Task (WorkTask)",
-      "description": "将指定任务放到后台独立运行，不卡顿主流程"
+      "display_name": "Task Schedule (WorkTask)",
+      "description": "Schedule process execution at absolute timestamp or relative delay."
     },
     "WorkTimer": {
-      "display_name": "Worker Timer (WorkTimer)",
-      "description": "启动高精度定时器，按设定的时间间隔周期循环执行操作"
+      "display_name": "Periodic Timer (WorkTimer)",
+      "description": "High-precision interval looping and tick execution."
     },
     "WorkWait": {
-      "display_name": "Async Wait (WorkWait)",
-      "description": "等待后台正在运行的一个或多个任务执行完毕，并获取结果"
+      "display_name": "Smart Wait (WorkWait)",
+      "description": "Delay sleep, or wait for signals, actions, and expressions."
+    },
+    "WorkCancel": {
+      "display_name": "Cancel Flow (WorkCancel)",
+      "description": "Cancel or abort specified target workflow or background timer."
+    },
+    "WorkSemaphore": {
+      "display_name": "Semaphore Limiter (WorkSemaphore)",
+      "description": "Limit concurrency permits for shared resources across processes."
+    },
+    "WorkQueue": {
+      "display_name": "Message Queue (WorkQueue)",
+      "description": "Cross-process FIFO queue for producer-consumer pipeline data sharing."
+    },
+    "WorkJoinAll": {
+      "display_name": "Join All Targets (WorkJoinAll)",
+      "description": "Block wait until all or any target processes or signals complete."
     }
   }
 }
