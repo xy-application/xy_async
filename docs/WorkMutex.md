@@ -8,7 +8,7 @@
 ## 运行参数
 
 * `name` (String)：锁标识名称。互斥锁全局唯一名称（如 `global_lock`、`excel_lock`）。
-* `action` (String)：锁操作类型。可选值：`acquire`（加锁）、`release`（解锁）、`try_lock`（非阻塞尝试加锁）。
+* `action` (String)：锁操作类型。可选值：`Acquire`（加锁）、`Release`（解锁）、`TryLock`（非阻塞尝试加锁）。
 * `timeout` (String)：获取超时毫秒数（`0` 表示无限等待）。
 
 ## 输出

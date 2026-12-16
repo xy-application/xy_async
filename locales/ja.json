@@ -20,7 +20,7 @@
       "description": "高精度なインターバルタイマーを実行します。"
     },
     "WorkWait": {
-      "display_name": "スマート待機 (WorkWait)",
+      "display_name": "シグナル待機 (WorkWait)",
       "description": "シグナル、アクション完了、または条件成立を待機します。"
     },
     "WorkCancel": {

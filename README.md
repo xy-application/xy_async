@@ -1,6 +1,6 @@
 # ⏳ 官方流程排程与并发协同套件 (Async, Mutex, Queue & Event Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.53.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Async-purple.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
@@ -22,7 +22,7 @@
 - **跨流程互斥锁 (WorkMutex)**：提供对共享资源临界区的排他性访问保护，内置获取锁、释放锁以及非阻塞尝试加锁，彻底规避冲突。
 - **事件信号通知 (WorkEvent)**：支持跨流程的事件通知与数据载荷广播，支持锁存模式（Latching Mode）实现状态持久保留。
 - **高精度周期定时器 (WorkTimer)**：按设定时间间隔周期性循环执行，支持限制循环次数、首发立即触发、动态条件中断及计数器变量注入。
-- **精细化智能等待 (WorkWait)**：支持延时休眠、等待跨流程事件信号、等待步骤完成或表达式条件成立，内置超时降级默认值机制。
+- **等待信号与事件 (WorkWait)**：支持等待跨流程事件信号（接收Payload数据）、等待步骤完成或表达式条件成立，内置超时降级默认值机制。
 - **流程与任务取消 (WorkCancel)**：支持在主控流程中中途取消或终止指定的自动化流程或后台定时器。
 - **并发限流控制 (WorkSemaphore)**：通过计数信号量限制最大许可数量（例如最多允许 N 个流程同时操作浏览器或调用接口）。
 - **消息管道与队列 (WorkQueue)**：先进先出 (FIFO) 消息队列，用于跨流程生产者-消费者数据传递与管道协同。
@@ -38,7 +38,7 @@
 | `WorkMutex` | 互斥锁保护 | 对共享资源操作进行排队加锁，防止多流程并发访问冲突 | `bool` |
 | `WorkTask` | 流程排程与预约 | 按未来的绝对时间或相对延时，自动排程预约触发启动指定流程 | `string` |
 | `WorkTimer` | 定时器与周期循环 | 启动高精度周期定时器，按设定的时间间隔重复执行步骤 | `bool` |
-| `WorkWait` | 智能等待 | 休眠延迟，或等待事件信号、流程步骤完成及表达式条件成立 | `string` |
+| `WorkWait` | 等待信号 | 等待跨流程事件信号（接收Payload数据）、步骤完成及条件表达式成立 | `string` |
 | `WorkCancel` | 流程与任务取消 | 中途取消或终止指定的流程或后台定时器 | `bool` |
 | `WorkSemaphore` | 并发限流控制 | 通过计数信号量控制并发数量（如限制最多允许 N 个流程同时操作） | `bool` |
 | `WorkQueue` | 消息管道与队列 | 跨流程的先进先出 (FIFO) 消息队列，用于数据传递 | `string` |

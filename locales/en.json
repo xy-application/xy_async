@@ -20,8 +20,8 @@
       "description": "High-precision interval looping and tick execution."
     },
     "WorkWait": {
-      "display_name": "Smart Wait (WorkWait)",
-      "description": "Delay sleep, or wait for signals, actions, and expressions."
+      "display_name": "Wait Signal (WorkWait)",
+      "description": "Wait for cross-flow event signals (with payload), step completions, or condition expressions."
     },
     "WorkCancel": {
       "display_name": "Cancel Flow (WorkCancel)",

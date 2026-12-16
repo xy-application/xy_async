@@ -20,8 +20,8 @@
       "description": "啟動高精度週期定時器，按設定的時間間隔重複執行步驟"
     },
     "WorkWait": {
-      "display_name": "智能等待 (WorkWait)",
-      "description": "休眠延遲，或等待事件信號、流程步驟完成及表達式條件成立"
+      "display_name": "等待訊號 (WorkWait)",
+      "description": "等待跨流程事件訊號（接收Payload資料）、等待步驟完成或條件表達式成立"
     },
     "WorkCancel": {
       "display_name": "流程與任務取消 (WorkCancel)",

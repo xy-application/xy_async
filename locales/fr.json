@@ -20,7 +20,7 @@
       "description": "Démarre un minuteur à intervalle de haute précision."
     },
     "WorkWait": {
-      "display_name": "Attente Intelligente (WorkWait)",
+      "display_name": "Attente Signal (WorkWait)",
       "description": "Attend un signal, une action ou une condition d'expression."
     },
     "WorkCancel": {

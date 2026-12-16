@@ -8,7 +8,7 @@
 ## 运行参数
 
 * `name` (String)：信号量名称。全局唯一标识符（如 `browser_pool`）。
-* `action` (String)：操作类型。可选值：`acquire`（请求获取许可）、`release`（归还许可）、`init`（初始化许可上限）。
+* `action` (String)：操作类型。可选值：`Acquire`（请求获取许可）、`Release`（归还许可）、`Init`（初始化许可上限）。
 * `permits` (String)：许可数量（默认 `1`）。
 * `timeout` (String)：获取超时毫秒数（`0` 表示无限等待）。
 

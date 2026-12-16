@@ -20,7 +20,7 @@
       "description": "고정밀 간격 타이머 반복 실행."
     },
     "WorkWait": {
-      "display_name": "스마트 대기 (WorkWait)",
+      "display_name": "신호 대기 (WorkWait)",
       "description": "신호, 작업 완료 또는 조건 표현식 대기."
     },
     "WorkCancel": {

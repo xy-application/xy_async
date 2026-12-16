@@ -8,7 +8,7 @@
 ## 运行参数
 
 * `name` (String)：队列名称。全局唯一的管道队列标识（如 `job_queue`）。
-* `action` (String)：队列操作。可选值：`push`（入队数据）、`pop`（出队阻塞获取数据）、`clear`（清空队列）、`length`（查询队列当前长度）。
+* `action` (String)：队列操作。可选值：`Push`（入队数据）、`Pop`（出队阻塞获取数据）、`Clear`（清空队列）、`Length`（查询队列当前长度）。
 * `item` (String)：入队数据载荷（`push` 操作时生效）。
 * `timeout` (String)：出队等待超时毫秒数（`pop` 时队列为空则阻塞等待指定时长）。
 * `output_var` (String)：出队接收变量名（`pop` 获取到的数据保存至该变量）。

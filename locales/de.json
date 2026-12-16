@@ -20,7 +20,7 @@
       "description": "Startet einen hochpräzisen Intervall-Timer für wiederholte Ausführungen."
     },
     "WorkWait": {
-      "display_name": "Intelligentes Warten (WorkWait)",
+      "display_name": "Signal Warten (WorkWait)",
       "description": "Wartet auf Signale, Aktionsabschlüsse oder Ausdrücke mit Timeout-Optionen."
     },
     "WorkCancel": {
