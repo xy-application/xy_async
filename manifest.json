@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_async",
   "name": "多任务并发与定时器 (Async & Timer)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Async",
   "group_icon": "⏳",
   "description": "提供流程排程调度、定时周期循环、智能等待协同、跨流程事件与共享资源并发互斥等高级异步协同功能",
@@ -244,6 +244,12 @@
       "display_name": "定时器与周期循环 (WorkTimer)",
       "icon": "⏱️",
       "platforms": "All",
+      "supported_action_modes": [
+        "for",
+        "async_callback",
+        "sync_callback"
+      ],
+      "default_action_mode": "for",
       "description": "启动高精度周期定时器，按设定的时间间隔重复执行步骤",
       "keywords": [
         "async",

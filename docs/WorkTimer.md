@@ -17,4 +17,6 @@
 > 当前循环序号或触发状态（Boolean/Number）。
 
 ## 注意事项
-* 可配置 `stop_condition` 表达式，在满足业务业务条件时动态退出周期循环。
+* 默认以 `for`（同步周期循环）模式运行：按 `duration` 间隔循环执行子动作块，支持 `repeat_count`、`stop_condition`、`Break`/`Continue`/`Return`/`Exit` 以及 `WorkCancel` 中断。
+* 也可在节点模式中切换为 `async_callback` / `sync_callback`（后台非阻塞定时守护模式）：立即放行后续主流程，后台定时线程按周期向子动作分发定时触发事件。
+* 可配置 `stop_condition` 表达式（如 `${is_done}`、`${timer_index} >= 5` 或 `!running`），在满足业务条件时动态退出周期循环。
